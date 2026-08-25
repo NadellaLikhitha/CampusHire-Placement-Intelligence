@@ -1,0 +1,59 @@
+CAMPUSHIRE - EXACT SETUP
+=========================
+
+1. Extract the ZIP.
+2. Open the complete CampusHire-V2 folder in VS Code (not only backend/frontend).
+3. Start MySQL in XAMPP or MySQL service.
+4. Open VS Code Terminal and run:
+
+   cd backend
+   npm install
+   npm start
+
+5. Open only:
+   http://localhost:5000
+
+AUTHENTICATION
+--------------
+- Google OAuth is NOT required.
+- Demo credentials are NOT provided in the UI.
+- New students click "New Student? Register".
+- Registration creates/updates the student record and creates a local password hash in the database.
+- Only registered users with a password can log in.
+- Existing student records created by Admin/Officer do not become login-enabled until that student registers.
+- Students log in with registered email + password.
+- Admin/Placement Officer credentials come from backend/.env: ADMIN_EMAIL/ADMIN_PASSWORD and OFFICER_EMAIL/OFFICER_PASSWORD.
+
+STUDENT PORTAL
+--------------
+- Edit profile data through the registered account workflow.
+- Placement drives, applications and interviews are personalized to the logged-in student.
+- The sidebar includes Skill Gap Intelligence, Smart Preparation and My Reminders.
+- Skill Gap shows missing skills, concepts, company demand and focus priority.
+- Preparation shows prioritized tasks and mock interview questions.
+- If an application deadline or scheduled interview round is tomorrow, the student sees a reminder today.
+
+ADMIN/OFFICER
+-------------
+- Admin has system-level control.
+- Placement Officer manages operational placement work.
+- Students table supports Edit and Delete.
+- Admin/Officer can see tomorrow's attention items for deadlines and interviews.
+\IMPORTANT
+---------
+There is intentionally no "DB Connected" status shown to end users. Database connectivity is an internal backend concern.
+
+
+REMINDER EMAIL SETUP
+=====================
+The portal sends an actual email to a student on the day before an application deadline or scheduled interview round. Configure SMTP in backend/.env:
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-placement-email@gmail.com
+SMTP_PASS=your-gmail-app-password
+MAIL_FROM=your-placement-email@gmail.com
+PLACEMENT_CELL_EMAIL=placement@campushire.com
+
+For Gmail SMTP, use a Google App Password for SMTP_PASS; do not use the normal Gmail account password. If SMTP is not configured, the in-portal reminder still works, but an external email cannot be sent.

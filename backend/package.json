@@ -1,0 +1,17 @@
+{
+    "name": "campushire-placement-portal",
+    "version": "1.0.0",
+    "description": "Full-stack CampusHire placement management portal with MySQL-backed REST APIs",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node --watch server.js"
+    },
+    "dependencies": {
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.7",
+        "express": "^5.1.0",
+        "mysql2": "^3.14.3",
+        "nodemailer": "^7.0.6"
+    }
+}

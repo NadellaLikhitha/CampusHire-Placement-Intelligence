@@ -1,0 +1,57 @@
+CAMPUSHIRE — START HERE
+========================
+
+1) EXTRACT
+Extract this ZIP. Open the extracted CampusHire-V2 folder in VS Code. Do NOT open only frontend or only backend.
+
+2) MYSQL
+Start MySQL in XAMPP (or your MySQL service). The app uses the database name in backend/.env.
+
+3) BACKEND SETTINGS
+Open backend/.env and set:
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=YOUR_MYSQL_PASSWORD
+DB_NAME=campushire
+
+Set your own CampusHire admin/officer credentials if you want those accounts seeded at startup:
+ADMIN_EMAIL=your-admin-email@example.com
+ADMIN_PASSWORD=your-campus-hire-admin-password
+OFFICER_EMAIL=your-officer-email@example.com
+OFFICER_PASSWORD=your-campus-hire-officer-password
+
+4) REAL EMAIL REMINDERS
+The portal already creates next-day in-portal reminders. To send an actual email to the student's registered email, configure SMTP in backend/.env:
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-placement-mail@gmail.com
+SMTP_PASS=your-google-app-password
+MAIL_FROM=your-placement-mail@gmail.com
+PLACEMENT_CELL_EMAIL=placement@campushire.com
+
+For Gmail SMTP, SMTP_PASS must be a Google App Password for the sending mailbox, not the normal Gmail password. If you leave SMTP blank, the portal still shows the reminder in the student dashboard but cannot send external email.
+
+5) INSTALL
+Open VS Code Terminal and run:
+cd backend
+npm install
+
+6) START
+npm start
+
+7) OPEN
+http://localhost:5000
+Do NOT double-click frontend/index.html.
+
+8) STUDENT REGISTRATION
+On the login screen click “New Student? Register”. Enter name, roll number, college email, profile details and a password. Only registered students with that email + password can log in.
+
+9) ADMIN/OFFICER STUDENTS
+Students -> Edit and Delete are both available. Edit updates the student record and synchronizes the login email. Add Student creates a profile record; that record is not login-enabled until the student completes registration with a password.
+
+10) SKILL GAP / PREPARATION
+Student sidebar contains Skill Gap Intelligence, Smart Preparation and My Reminders. Skill Gap shows missing skills, concepts, company demand and focus priority. Preparation creates a priority roadmap plus mock questions.
+
+11) DEADLINE EMAILS
+Every 30 minutes while the server is running, CampusHire checks for application deadlines and scheduled interview rounds happening tomorrow. Each matching student receives one email per event/day when SMTP is configured. Duplicate reminder emails are prevented.

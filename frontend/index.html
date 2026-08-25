@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The 404's | College Placement Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+<style>
+.personalized-plan-grid{display:flex;flex-direction:column;gap:18px}.personal-plan-hero{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px}.personal-plan-hero h2{margin:8px 0}.readiness-orb{min-width:120px;height:120px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#eef4ff,#f8fbff);border:8px solid #dbe7ff}.readiness-orb strong{font-size:26px}.readiness-orb span{font-size:12px;color:#667085}.personal-plan-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}.plan-step{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid #edf0f5}.plan-step>span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eef4ff;font-weight:800}.plan-step>div{flex:1}.plan-step strong{display:block}.plan-step p{margin:4px 0 0;color:#667085;font-size:13px}.plan-step>b{font-size:11px;padding:5px 8px;border-radius:999px;background:#fff4e5}.next-action-panel{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px}.mock-interview-banner{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;margin-bottom:18px;border-radius:16px;background:linear-gradient(135deg,#eef4ff,#f8f5ff);border:1px solid #e2e8f5}.mock-interview-banner strong{font-size:18px}.mock-interview-banner p{margin:5px 0 0;color:#667085}.mock-interview-banner>span{font-weight:800;font-size:12px;letter-spacing:.08em}.mock-interview-form{display:flex;flex-direction:column;gap:16px}.interview-question-card{background:#fff;border:1px solid #e7eaf0;border-radius:16px;padding:20px;box-shadow:0 6px 20px rgba(16,24,40,.04)}.interview-question-card h3{margin:14px 0}.hero-result{padding:24px}.interview-review-list{display:flex;flex-direction:column;gap:10px;margin:18px 0}.interview-review{padding:14px;border-radius:12px;border-left:4px solid #98a2b3;background:#f8fafc}.interview-review.correct{border-left-color:#12b76a;background:#f0fdf4}.interview-review.incorrect{border-left-color:#f04438;background:#fff6f5}.interview-review p{margin:6px 0}.interview-review small{color:#475467}.help-center-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.help-topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.help-topic{border:1px solid #e6e9ef;background:#fff;border-radius:14px;padding:16px;text-align:left;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:10px}.help-topic span{font-size:24px;grid-row:span 2}.help-topic strong{font-size:14px}.help-topic small{color:#667085;margin-top:4px}.help-topic:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(16,24,40,.06)}.help-response{margin-top:16px;padding:18px;border-radius:14px;background:#f7f9fc;color:#344054;min-height:54px}.help-contact-card{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid #edf0f5}.help-contact-card>span{font-size:24px}.help-contact-card>div{flex:1}.help-contact-card p{margin:3px 0 0;color:#667085;font-size:13px}.student-side-menu .student-page-nav{display:flex}@media(max-width:900px){.personal-plan-columns,.help-center-grid{grid-template-columns:1fr}.help-topic-grid{grid-template-columns:1fr}.personal-plan-hero,.next-action-panel{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+
+<body>
+
+<div class="login-screen" id="loginScreen">
+    <div class="login-card">
+        <div class="login-brand"><div class="brand-icon">404</div><div><h1>The 404's</h1><p>College Placement Portal</p></div></div>
+        <div class="login-title"><h2>Welcome back</h2><p>Sign in to continue to your personalized placement portal.</p></div>
+        <div class="login-value-strip">
+            <span>⚡ Live placement data</span>
+            <span>🎯 Smart eligibility</span>
+            <span>📈 Student growth</span>
+        </div>
+        <form id="loginForm">
+            <div class="form-group"><label>Login As</label><select id="loginRole" required><option value="student">Student</option><option value="admin">Admin</option><option value="placement_officer">Placement Officer</option></select></div>
+            <div class="form-group"><label>Email / Gmail</label><input id="loginUsername" type="email" autocomplete="username" placeholder="your.email@gmail.com" required></div>
+            <div class="form-group login-password-group"><label>Password</label><div class="password-input-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required><button type="button" class="password-toggle" id="togglePassword" aria-label="Show password" title="Show password">◉</button></div></div>
+            <button class="primary-button login-button" type="submit">Sign in</button>
+            <button class="outline-button register-button" id="openRegisterButton" type="button">New Student? Register</button>
+            <p class="login-hint">Students can sign in only after registration. Admin and Placement Officer use the credentials configured in backend/.env.</p><p id="loginAccountStatus" class="login-hint"></p>
+            <p id="loginError" class="login-error"></p>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="registerModal">
+    <div class="modal-content register-modal-content">
+        <div class="modal-header">
+            <div>
+                <h2>Create Student Account</h2>
+                <p>Register once to create your CampusHire student profile and login credentials.</p>
+            </div>
+            <button class="modal-close" id="closeRegisterButton" type="button">×</button>
+        </div>
+        <form id="registerForm">
+            <div class="register-step-note"><span>1</span><div><strong>Profile</strong><small>Use your official college details.</small></div></div>
+            <div class="form-grid">
+                <div class="form-group"><label>Full Name</label><input id="registerName" type="text" placeholder="Your full name" required></div>
+                <div class="form-group"><label>Roll Number</label><input id="registerRollNumber" type="text" placeholder="20CSE001" required></div>
+                <div class="form-group"><label>College Email</label><input id="registerEmail" type="email" placeholder="you@college.edu" required></div>
+                <div class="form-group"><label>Branch</label><select id="registerBranch" required><option value="">Select branch</option><option>CSE</option><option>ECE</option><option>EEE</option><option>MECH</option><option>IT</option></select></div>
+                <div class="form-group"><label>CGPA</label><input id="registerCgpa" type="number" min="0" max="10" step="0.1" placeholder="8.5" required></div>
+                <div class="form-group"><label>Backlogs</label><input id="registerBacklogs" type="number" min="0" step="1" value="0" required></div>
+                <div class="form-group full-width"><label>Current Skills</label><input id="registerSkills" type="text" placeholder="Java, SQL, Python, React" required></div>
+            </div>
+            <div class="register-step-note"><span>2</span><div><strong>Create Password</strong><small>Use at least 8 characters. CampusHire stores only a secure password hash.</small></div></div>
+            <div class="form-grid">
+                <div class="form-group"><label>Password</label><input id="registerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Create password" required></div>
+                <div class="form-group"><label>Confirm Password</label><input id="registerConfirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter password" required></div>
+            </div>
+            <p id="registerError" class="login-error"></p>
+            <div class="modal-actions"><button type="button" class="outline-button" id="cancelRegisterButton">Cancel</button><button type="submit" class="primary-button">Create Account</button></div>
+        </form>
+    </div>
+</div>
+
+<div class="app" id="appShell" style="display:none">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">404</div>
+
+            <div>
+                <h2 data-app-name>The 404's</h2>
+                <span>Placement Portal</span>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <p class="menu-title">MAIN MENU</p>
+
+            <button class="nav-item active" data-page="dashboard">
+                <span>⌂</span>
+                Dashboard
+            </button>
+
+            <button class="nav-item" data-page="students">
+                <span>👨‍🎓</span>
+                Students
+            </button>
+
+            <button class="nav-item" data-page="companies">
+                <span>🏢</span>
+                Companies
+            </button>
+
+            <button class="nav-item" data-page="drives">
+                <span>📅</span>
+                Placement Drives
+            </button>
+
+            <button class="nav-item" data-page="applications">
+                <span>📋</span>
+                Applications
+            </button>
+
+            <button class="nav-item" data-page="interviews">
+                <span>🎯</span>
+                Interviews
+            </button>
+
+            <button class="nav-item" data-page="pipeline">
+                <span>🔄</span>
+                Selection Pipeline
+            </button>
+
+            <button class="nav-item" data-page="analytics">
+                <span>📊</span>
+                Analytics
+            </button>
+
+            <button class="nav-item intelligence-nav" data-page="skill-intelligence">
+                <span>🧩</span>
+                Skill Gap Intelligence
+            </button>
+
+            <button class="nav-item intelligence-nav" data-page="preparation-intelligence">
+                <span>🚀</span>
+                Smart Preparation
+            </button>
+
+            <div class="student-side-menu" id="studentSideMenu">
+                <p class="menu-title">STUDENT PLACEMENT INTELLIGENCE</p>
+                <button class="nav-item student-page-nav" data-page="student-skill-gap" type="button">
+                    <span>🧩</span>
+                    Skill Gap Intelligence
+                </button>
+                <button class="nav-item student-page-nav" data-page="student-preparation" type="button">
+                    <span>🚀</span>
+                    Smart Preparation
+                </button>
+                <button class="nav-item student-page-nav" data-page="student-reminders" type="button">
+                    <span>🔔</span>
+                    My Reminders
+                </button>
+                <button class="nav-item student-page-nav" data-page="student-personalized-plan" type="button">
+                    <span>🧭</span>
+                    Personalized Plan
+                </button>
+                <button class="nav-item student-page-nav" data-page="student-mock-test" type="button">
+                    <span>📝</span>
+                    Mock Test
+                </button>
+                <button class="nav-item student-page-nav" data-page="student-help" type="button">
+                    <span>💡</span>
+                    Need Help?
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <p class="menu-title">MANAGEMENT</p>
+
+            <button class="nav-item" data-page="criteria">
+                <span>✓</span>
+                Job Criteria
+            </button>
+
+            <button class="nav-item sidebar-logout-nav" id="sidebarLogoutButton" type="button">
+                <span>↪</span>
+                Logout
+            </button>
+
+            <button class="nav-item" data-page="settings">
+                <span>⚙</span>
+                Settings
+            </button>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <button class="help-box" id="helpBox" type="button" aria-label="Open placement cell help">
+                <div class="help-icon">?</div>
+
+                <div>
+                    <strong>Need Help?</strong>
+                    <p>Contact placement cell</p>
+                </div>
+                <span class="help-arrow">↗</span>
+            </button>
+
+            <div class="user-mini">
+                <div class="avatar" id="adminAvatar">404</div>
+                <div>
+                    <strong id="sidebarUserName">Placement Admin</strong>
+                    <small id="userRoleLabel">Administrator</small>
+                </div>
+                <button class="logout-mini" id="logoutButton" type="button" aria-label="Logout from CampusHire">Logout</button>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                <div class="brand-icon">404</div>
+                <strong data-app-name>The 404's</strong>
+            </div>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="globalSearch"
+                    placeholder="Search students, companies, drives..."
+                >
+            </div>
+
+            <div class="top-actions">
+
+                <button class="outline-button top-logout-button" id="topLogoutButton" type="button" aria-label="Logout from CampusHire">↪ Logout / Login</button>
+
+                <button class="icon-button notification-button">
+                    🔔
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="top-profile">
+                    <div class="avatar" id="adminAvatar">404</div>
+
+                    <div>
+                        <strong id="adminName">The 404's</strong>
+                        <small>Placement Admin</small>
+                    </div>
+
+                    <span>⌄</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= PAGE CONTAINER ================= -->
+
+        <div class="content">
+
+
+            <!-- ================= STUDENT PORTAL ================= -->
+            <section class="page" id="student-dashboard">
+                <div class="page-heading student-page-heading">
+                    <div>
+                        <span class="eyebrow">STUDENT PORTAL · PERSONALIZED PLACEMENT INTELLIGENCE</span>
+                        <h1 id="studentWelcome">Welcome 👋</h1>
+                        <p>See where you stand, what companies need, which skills to improve, and what to do next.</p>
+                    </div>
+                    <button class="outline-button" onclick="loadStudentPortal()">↻ Refresh Insights</button>
+                </div>
+
+                <div class="stats-grid student-stats">
+                    <div class="stat-card">
+                        <div class="stat-top"><div class="stat-icon blue">📋</div><span class="trend positive" id="studentApplicationTrend">LIVE</span></div>
+                        <p>Applications</p><h2 id="studentApplicationsCount">0</h2><small>Applications submitted</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><div class="stat-icon purple">⭐</div><span class="trend positive">PROGRESS</span></div>
+                        <p>Shortlisted</p><h2 id="studentShortlistedCount">0</h2><small>Shortlist conversions</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><div class="stat-icon green">🎓</div><span class="trend positive">GOAL</span></div>
+                        <p>Offers</p><h2 id="studentOffersCount">0</h2><small>Selected / offer issued</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top"><div class="stat-icon orange">🎯</div><span class="trend positive">PROFILE</span></div>
+                        <p>CGPA</p><h2 id="studentCgpaCard">0.0</h2><small id="studentBranchCard">Branch</small>
+                    </div>
+                </div>
+
+                <!-- PERSONALIZED STUDENT INTELLIGENCE -->
+                <div class="student-insights-grid">
+                    <div class="panel student-growth-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>📈 Student Growth</h3>
+                                <p>Your live placement-readiness progress</p>
+                            </div>
+                            <span class="insight-badge" id="studentReadinessBadge">0%</span>
+                        </div>
+                        <div class="readiness-score">
+                            <div class="readiness-ring"><span id="studentReadinessScore">0</span><small>/100</small></div>
+                            <div>
+                                <strong id="studentNextMilestone">Loading your next milestone...</strong>
+                                <p id="studentGrowthSummary">Your progress is calculated from your profile, applications, shortlists and interviews.</p>
+                            </div>
+                        </div>
+                        <div class="growth-metrics">
+                            <div><span>Profile</span><strong id="studentProfileCompletion">0%</strong><i><b id="studentProfileBar"></b></i></div>
+                            <div><span>Applications</span><strong id="studentGrowthApplications">0</strong><i><b id="studentApplicationsBar"></b></i></div>
+                            <div><span>Interviews</span><strong id="studentGrowthInterviews">0</strong><i><b id="studentInterviewsBar"></b></i></div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>🧠 Skills to Improve</h3>
+                                <p>Skills requested by companies you can target</p>
+                            </div>
+                        </div>
+                        <div id="studentSkillGap" class="skill-gap-list"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>🏢 What Companies Need</h3>
+                                <p>Most requested skills across current criteria</p>
+                            </div>
+                        </div>
+                        <div id="studentCompanyNeeds" class="company-needs-list"></div>
+                    </div>
+                </div>
+
+                <div class="student-company-panel panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>⭐ Main Companies for You</h3>
+                            <p>Companies ranked from current placement criteria, package and upcoming drives.</p>
+                        </div>
+                        <span class="record-count" id="studentCompanyCount">0 companies</span>
+                    </div>
+                    <div id="studentMainCompanies" class="student-company-grid"></div>
+                </div>
+
+                <div class="student-portal-grid">
+                    <div class="panel">
+                        <div class="panel-heading"><div><h3>My Profile</h3><p>Placement records maintained by the team. Corrections can be requested through Help & Support.</p></div></div>
+                        <div class="student-profile-grid" id="studentProfileCard"></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-heading"><div><h3>Placement Officer Updates</h3><p>Information shared specifically with you.</p></div></div>
+                        <div id="studentUpdatesList" class="student-updates"></div>
+                    </div>
+                </div>
+
+                <div class="panel student-portal-panel">
+                    <div class="panel-heading">
+                        <div><h3>🚀 Open Job Vacancies</h3><p>Only drives for which applications are currently open are shown.</p></div>
+                        <span class="record-count">Eligibility checked automatically</span>
+                    </div>
+                    <div id="studentDrivesList" class="student-drive-list"></div>
+                </div>
+
+                <div class="panel student-portal-panel">
+                    <div class="panel-heading"><div><h3>My Applications</h3><p>Track application status in real time.</p></div></div>
+                    <div class="table-wrap"><table><thead><tr><th>Company</th><th>Role</th><th>Drive Date</th><th>Package</th><th>Status</th></tr></thead><tbody id="studentApplicationsTableBody"></tbody></table></div>
+                </div>
+
+                <div class="panel student-portal-panel">
+                    <div class="panel-heading"><div><h3>🎯 My Interviews</h3><p>Interview schedules published by the placement officer.</p></div></div>
+                    <div id="studentInterviewsList" class="student-interview-list"></div>
+                </div>
+            </section>
+
+            <!-- ================= STUDENT SKILL GAP PAGE ================= -->
+            <section class="page" id="student-skill-gap">
+                <div class="page-heading student-page-heading">
+                    <div>
+                        <span class="eyebrow">STUDENT · SKILL GAP INTELLIGENCE</span>
+                        <h1>Where am I lagging?</h1>
+                        <p>This page focuses only on your skill gaps: missing skills, exact concepts, company demand, priority and where to work on them.</p>
+                    </div>
+                    <div class="page-actions">
+                        <select id="studentTargetRole" class="compact-select"><option value="">Select target role</option></select>
+                        <button class="outline-button" type="button" id="refreshStudentSkillGapButton">↻ Refresh Skill Gap</button>
+                    </div>
+                </div>
+                <div class="skill-gap-summary panel">
+                    <div><span>Target Role</span><strong id="skillGapTargetRole">—</strong></div>
+                    <div><span>Skill Match</span><strong id="skillGapMatch">0%</strong></div>
+                    <div><span>Missing Skills</span><strong id="skillGapMissingCount">0</strong></div>
+                </div>
+                <div class="panel"><div class="panel-heading"><div><h3>Your Current Skills</h3><p>Skills currently recorded in your student profile.</p></div></div><div class="skill-chip-group" id="skillGapCurrentSkills"></div></div>
+                <div class="skill-gap-detail-list" id="skillGapDetails"></div>
+            </section>
+
+            <!-- ================= STUDENT PREPARATION PAGE ================= -->
+            <section class="page" id="student-preparation">
+                <div class="page-heading student-page-heading">
+                    <div>
+                        <span class="eyebrow">STUDENT · SMART PREPARATION</span>
+                        <h1>Your Preparation Roadmap</h1>
+                        <p>This page contains only your actionable preparation plan. Update each task as you progress.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="primary-button compact-button" id="generatePreparationButton" type="button">Generate Plan</button>
+                        <button class="outline-button" type="button" id="refreshPreparationButton">↻ Refresh Preparation</button>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="prep-progress-row"><strong id="preparationProgressText">0 / 0 completed</strong><span id="preparationProgressPercent">0%</span></div>
+                    <div class="prep-progress"><i id="preparationProgressBar"></i></div>
+                    <div class="preparation-list" id="preparationList"></div>
+                </div>
+            </section>
+
+            <!-- ================= STUDENT REMINDERS PAGE ================= -->
+            <section class="page" id="student-reminders">
+                <div class="page-heading student-page-heading">
+                    <div><span class="eyebrow">STUDENT · REMINDERS</span><h1>Your Placement Reminders</h1><p>Only deadlines and interviews requiring your attention are shown here.</p></div>
+                    <button class="outline-button" type="button" id="refreshStudentRemindersButton">↻ Refresh Reminders</button>
+                </div>
+                <div class="panel"><div class="panel-heading"><div><h3>🔔 Next-day alerts</h3><p>Application deadlines and scheduled interviews for tomorrow.</p></div><span class="record-count" id="studentReminderCount">0 reminders</span></div><div id="studentReminderList" class="student-reminder-list"></div></div>
+            </section>
+
+            <!-- ================= STUDENT PERSONALIZED PLAN PAGE ================= -->
+            <section class="page" id="student-personalized-plan">
+                <div class="page-heading student-page-heading">
+                    <div>
+                        <span class="eyebrow">STUDENT · PERSONALIZED PLAN</span>
+                        <h1 id="personalPlanTitle">Your Placement Game Plan</h1>
+                        <p>A focused plan built from your profile, skill gaps, company requirements and assessment progress.</p>
+                    </div>
+                    <button class="outline-button" type="button" id="refreshPersonalPlanButton">↻ Refresh Plan</button>
+                </div>
+                <div id="personalizedPlanContent" class="personalized-plan-grid"></div>
+            </section>
+
+            <!-- ================= STUDENT MOCK TEST PAGE ================= -->
+            <section class="page" id="student-mock-test">
+                <div class="page-heading student-page-heading">
+                    <div>
+                        <span class="eyebrow">STUDENT · MOCK TEST</span>
+                        <h1>Placement Readiness Mock Test</h1>
+                        <p>Complete a five-question technical/aptitude assessment. Submit once to receive your score, correct answers and concept-level explanations.</p>
+                    </div>
+                    <button class="outline-button" type="button" id="refreshMockTestButton">↻ New Questions</button>
+                </div>
+                <div class="mock-test-rules panel">
+                    <div><strong>5 fresh questions</strong><span>Questions do not repeat until the available bank has been used.</span></div>
+                    <div><strong>Tab-switch protection</strong><span>Two visibility violations are allowed. The second violation automatically submits the test.</span></div>
+                    <div><strong>Instant review</strong><span>After submission you immediately see score, correct answers and explanations.</span></div>
+                </div>
+                <div id="mockTestStatus" class="mock-test-status"></div>
+                <div id="mockTestContent"></div>
+            </section>
+
+            <!-- ================= STUDENT HELP PAGE ================= -->
+            <section class="page" id="student-help">
+                <div class="page-heading student-page-heading">
+                    <div><span class="eyebrow">STUDENT · SUPPORT CENTRE</span><h1>Need Help?</h1><p>Find the right support channel for account, placement and preparation issues.</p></div>
+                </div>
+                <div class="help-center-grid">
+                    <div class="panel">
+                        <div class="panel-heading"><div><h3>📌 Quick Information</h3><p>Use the section that matches your issue.</p></div></div>
+                        <div class="help-topic-grid" id="studentHelpTopics"></div>
+                        <div class="help-response" id="studentHelpResponse">Select a topic to see what to do.</div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-heading"><div><h3>📞 Placement Cell Contact</h3><p>Human support for issues that cannot be solved from the portal.</p></div></div>
+                        <div class="help-contact-card"><span>✉️</span><div><strong>Email</strong><p>placement@campushire.com</p></div><a class="primary-button compact-button" href="mailto:placement@campushire.com?subject=CampusHire%20Student%20Support">Email Us</a></div>
+                        <div class="help-contact-card"><span>☎️</span><div><strong>Phone</strong><p>+91 98765 43210</p></div><a class="outline-button compact-button" href="tel:+919876543210">Call</a></div>
+                        <div class="help-contact-card"><span>🕘</span><div><strong>Reach-out timings</strong><p>Monday–Friday · 9:30 AM–5:30 PM</p></div></div>
+                        <div class="help-contact-card"><span>📍</span><div><strong>Placement Cell Office</strong><p>Campus Administration Block · Working days</p></div></div>
+                        <div class="help-contact-card"><span>⏱️</span><div><strong>Expected response</strong><p>Email queries are reviewed during placement-cell working hours.</p></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <section class="page active-page" id="dashboard">
+
+                <div class="page-heading">
+
+                    <div>
+                        <span class="eyebrow">PLACEMENT OVERVIEW · <span id="dashboardYear">2026 - 2027</span></span>
+                        <h1>Good morning, Placement Team 👋</h1>
+                        <p>
+                            Here's what's happening with your campus placements.
+                        </p>
+                    </div>
+
+                    <button
+                        class="primary-button"
+                        onclick="openModal('driveModal')"
+                    >
+                        + Schedule Drive
+                    </button>
+
+                </div>
+
+
+                <!-- STAT CARDS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon blue">👨‍🎓</div>
+                            <span class="trend positive">↑ 12.5%</span>
+                        </div>
+
+                        <p>Total Students</p>
+                        <h2 id="totalStudentsStat">0</h2>
+                        <small id="studentStatSubtext">Live placement records</small>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon purple">🏢</div>
+                            <span class="trend positive">↑ 8.2%</span>
+                        </div>
+
+                        <p>Active Companies</p>
+                        <h2 id="activeCompaniesStat">0</h2>
+                        <small id="companyStatSubtext">Live placement records</small>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon green">🎓</div>
+                            <span class="trend positive">↑ 15.4%</span>
+                        </div>
+
+                        <p>Offers Received</p>
+                        <h2 id="offersReceivedStat">0</h2>
+                        <small id="offersStatSubtext">Live placement records</small>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon orange">₹</div>
+                            <span class="trend positive">↑ 6.8%</span>
+                        </div>
+
+                        <p>Average Package</p>
+                        <h2 id="averagePackageStat">₹0.0 LPA</h2>
+                        <small id="highestPackageStat">Highest: ₹0.0 LPA</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel admin-attention-panel">
+                    <div class="panel-heading"><div><h3>🔔 Tomorrow's Attention</h3><p>Placement actions that need attention today — deadlines and interview rounds for tomorrow.</p></div><span class="record-count" id="adminAttentionCount">0 items</span></div>
+                    <div id="adminAttentionList" class="admin-attention-list"></div>
+                </div>
+
+
+                <!-- CHART ROW -->
+
+                <div class="dashboard-grid">
+
+                    <div class="panel chart-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>Placement Performance</h3>
+                                <p>Students placed throughout the year</p>
+                            </div>
+
+                            <select id="chartPeriod">
+                                <option>2026</option>
+                                <option>2025</option>
+                                <option>2024</option>
+                            </select>
+
+                        </div>
+
+                        <div class="chart-area">
+
+                            <div class="y-axis">
+                                <span>400</span>
+                                <span>300</span>
+                                <span>200</span>
+                                <span>100</span>
+                                <span>0</span>
+                            </div>
+
+                            <div class="bars">
+
+                                <div class="bar-wrapper">
+                                    <div class="bar" data-index="0" style="height:10%"></div>
+                                    <span>Jan</span>
+                                </div>
+
+                                <div class="bar-wrapper">
+                                    <div class="bar" data-index="1" style="height:10%"></div>
+                                    <span>Feb</span>
+                                </div>
+
+                                <div class="bar-wrapper">
+                                    <div class="bar" data-index="2" style="height:10%"></div>
+                                    <span>Mar</span>
+                                </div>
+
+                                <div class="bar-wrapper">
+                                    <div class="bar" data-index="3" style="height:10%"></div>
+                                    <span>Apr</span>
+                                </div>
+
+                                <div class="bar-wrapper">
+                                    <div class="bar" data-index="4" style="height:10%"></div>
+                                    <span>May</span>
+                                </div>
+
+                                <div class="bar-wrapper">
+                                    <div class="bar" data-index="5" style="height:10%"></div>
+                                    <span>Jun</span>
+                                </div>
+
+                                <div class="bar-wrapper">
+                                    <div class="bar" data-index="6" style="height:10%"></div>
+                                    <span>Jul</span>
+                                </div>
+
+                                <div class="bar-wrapper">
+                                    <div class="bar active" data-index="7" style="height:10%"></div>
+                                    <span>Aug</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DEPARTMENT CHART -->
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>Placement by Department</h3>
+                                <p>Current placement distribution</p>
+                            </div>
+
+                            <button class="more-button">•••</button>
+
+                        </div>
+
+                        <div class="donut-wrapper">
+
+                            <div class="donut">
+                                <div class="donut-center">
+                                    <strong id="departmentPlacedTotal">0</strong>
+                                    <span>Placed</span>
+                                </div>
+                            </div>
+
+                            <div class="legend">
+
+                                <div>
+                                    <span class="legend-dot c1"></span>
+                                    <span>CSE</span>
+                                    <strong>42%</strong>
+                                </div>
+
+                                <div>
+                                    <span class="legend-dot c2"></span>
+                                    <span>ECE</span>
+                                    <strong>27%</strong>
+                                </div>
+
+                                <div>
+                                    <span class="legend-dot c3"></span>
+                                    <span>EEE</span>
+                                    <strong>15%</strong>
+                                </div>
+
+                                <div>
+                                    <span class="legend-dot c4"></span>
+                                    <span>MECH</span>
+                                    <strong>10%</strong>
+                                </div>
+
+                                <div>
+                                    <span class="legend-dot c5"></span>
+                                    <span>Others</span>
+                                    <strong>6%</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOTTOM GRID -->
+
+                <div class="dashboard-grid bottom-grid">
+
+                    <!-- UPCOMING DRIVES -->
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>Upcoming Placement Drives</h3>
+                                <p>Companies visiting your campus</p>
+                            </div>
+
+                            <button
+                                class="text-button"
+                                onclick="showPage('drives')"
+                            >
+                                View All →
+                            </button>
+
+                        </div>
+
+                        <div class="drive-list" id="dashboardDriveList">
+                            <div class="empty-state">Loading upcoming drives...</div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- APPLICATION SCREENING -->
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>Application Screening</h3>
+                                <p>Current application pipeline</p>
+                            </div>
+
+                            <button
+                                class="text-button"
+                                onclick="showPage('applications')"
+                            >
+                                Details →
+                            </button>
+
+                        </div>
+
+                        <div class="funnel" id="dashboardFunnel">
+                            <div class="empty-state">Loading application pipeline...</div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= STUDENTS ================= -->
+
+            <section class="page" id="students">
+
+                <div class="page-heading">
+
+                    <div>
+                        <span class="eyebrow">STUDENT ELIGIBILITY ENGINE</span>
+                        <h1>Students</h1>
+                        <p>
+                            Screen students based on CGPA, backlogs and branch.
+                        </p>
+                    </div>
+
+                    <div class="heading-actions">
+                        <button class="outline-button" onclick="exportStudents()">⬇ Export Excel</button>
+                        <button class="primary-button" onclick="openModal('studentModal')">+ Add Student</button>
+                    </div>
+
+                </div>
+
+
+                <div class="filter-bar">
+
+                    <select id="branchFilter">
+                        <option value="all">All Branches</option>
+                        <option value="CSE">CSE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EEE">EEE</option>
+                        <option value="MECH">MECH</option>
+                        <option value="IT">IT</option>
+                    </select>
+
+                    <select id="eligibilityFilter">
+                        <option value="all">All Status</option>
+                        <option value="Eligible">Eligible</option>
+                        <option value="Not Eligible">Not Eligible</option>
+                    </select>
+
+                    <input
+                        type="number"
+                        id="cgpaFilter"
+                        placeholder="Minimum CGPA"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                    >
+
+                </div>
+
+
+                <div class="panel table-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Student Eligibility</h3>
+                            <p>Live student records</p>
+                        </div>
+
+                        <span class="record-count" id="studentRecordCount">
+                            0 Students
+                        </span>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table id="studentsTable">
+
+                            <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Roll Number</th>
+                                <th>Email</th>
+                                <th>Branch</th>
+                                <th>CGPA</th>
+                                <th>Backlogs</th>
+                                <th>Skills</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="studentsTableBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= COMPANIES ================= -->
+
+            <section class="page" id="companies">
+
+                <div class="page-heading">
+
+                    <div>
+                        <span class="eyebrow">RECRUITMENT PARTNERS</span>
+                        <h1>Companies</h1>
+                        <p>Manage companies participating in campus recruitment.</p>
+                    </div>
+
+                    <button class="primary-button" onclick="openModal('companyModal')">
+                        + Register Company
+                    </button>
+
+                </div>
+
+
+                <div class="company-grid" id="companyGrid">
+                </div>
+
+            </section>
+
+
+            <!-- ================= DRIVES ================= -->
+
+            <section class="page" id="drives">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">CAMPUS RECRUITMENT</span>
+                        <h1>Placement Drives</h1>
+                        <p>Schedule and manage company recruitment drives.</p>
+                    </div>
+                    <button class="primary-button" onclick="openModal('driveModal')">+ Schedule Drive</button>
+                </div>
+
+                <div class="drive-cards" id="driveCards">
+                    <div class="panel empty-state">Loading placement drives...</div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= APPLICATIONS ================= -->
+
+            <section class="page" id="applications">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">APPLICATION SCREENING</span>
+                        <h1>Applications</h1>
+                        <p>Filter and update student applications.</p>
+                    </div>
+                    <button class="primary-button" onclick="openModal('applicationModal')">+ Add Application</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card compact"><p>Total Applications</p><h2 id="applicationTotalStat">0</h2></div>
+                    <div class="stat-card compact"><p>Eligible</p><h2 id="applicationEligibleStat">0</h2></div>
+                    <div class="stat-card compact"><p>Shortlisted</p><h2 id="applicationShortlistedStat">0</h2></div>
+                    <div class="stat-card compact"><p>Rejected</p><h2 id="applicationRejectedStat">0</h2></div>
+                </div>
+
+                <div class="panel table-panel">
+                    <div class="panel-heading">
+                        <div><h3>Recent Applications</h3><p>Company-specific application screening</p></div>
+                        <select id="applicationCompanyFilter"><option value="all">All Companies</option></select>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Student</th><th>Company</th><th>Role</th><th>CGPA</th><th>Eligibility</th><th>Application</th><th>Action</th></tr></thead>
+                            <tbody id="applicationsTableBody"><tr><td colspan="7" class="empty-state">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= INTERVIEWS ================= -->
+
+            <section class="page" id="interviews">
+
+                <div class="page-heading">
+                    <div><span class="eyebrow">INTERVIEW SCHEDULING</span><h1>Interviews</h1><p>Coordinate technical and HR interview rounds.</p></div>
+                    <button class="primary-button" onclick="openModal('interviewModal')">+ Schedule Interview</button>
+                </div>
+
+                <div class="panel table-panel">
+                    <div class="panel-heading"><div><h3>Scheduled Interviews</h3><p>Live interview calendar</p></div></div>
+                    <div class="table-wrapper">
+                        <table><thead><tr><th>Date</th><th>Time</th><th>Student</th><th>Company</th><th>Round</th><th>Mode</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="interviewsTableBody"><tr><td colspan="8" class="empty-state">Loading...</td></tr></tbody></table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= PIPELINE ================= -->
+
+            <section class="page" id="pipeline">
+
+                <div class="page-heading">
+                    <div><span class="eyebrow">SELECTION PIPELINE</span><h1>Selection Pipeline</h1><p>Track students from test to offer letter.</p></div>
+                    <button class="primary-button" onclick="openModal('applicationModal')">+ Add Candidate</button>
+                </div>
+
+                <div class="pipeline" id="pipelineBoard">
+                    <div class="panel empty-state">Loading selection pipeline...</div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= ANALYTICS ================= -->
+
+            <section class="page" id="analytics">
+
+                <div class="page-heading">
+                    <div><span class="eyebrow">PLACEMENT INTELLIGENCE</span><h1>Placement Analytics</h1><p>Analyze placement performance and hiring trends.</p></div>
+                    <button class="outline-button" onclick="loadAnalytics()">Refresh Report</button>
+                </div>
+
+                <div class="analytics-cards">
+                    <div class="analytics-highlight"><span>Overall Placement Rate</span><strong id="analyticsPlacementRate">0%</strong><small>Calculated from live applications</small></div>
+                    <div class="analytics-highlight"><span>Highest Package</span><strong id="analyticsHighestPackage">₹0 LPA</strong><small id="analyticsHighestSubtext">Live from offers</small></div>
+                    <div class="analytics-highlight"><span>Total Offers</span><strong id="analyticsTotalOffers">0</strong><small id="analyticsOffersSubtext">Live from pipeline</small></div>
+                    <div class="analytics-highlight"><span>Hiring Companies</span><strong id="analyticsCompanyCount">0</strong><small>Registered in <span data-app-name>The 404's</span></small></div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel"><div class="panel-heading"><div><h3>Department Placement Rate</h3><p>Percentage of applicants placed</p></div></div><div class="horizontal-chart" id="departmentAnalytics"></div></div>
+                    <div class="panel"><div class="panel-heading"><div><h3>Package Distribution</h3><p>Offers by salary range</p></div></div><div class="package-list" id="packageAnalytics"></div></div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= PLACEMENT INTELLIGENCE ================= -->
+
+            <section class="page" id="skill-intelligence">
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">PLACEMENT INTELLIGENCE</span>
+                        <h1>Skill Gap Intelligence</h1>
+                        <p>See exactly which students are missing which skills and which companies require them.</p>
+                    </div>
+                    <button class="outline-button" id="refreshSkillIntelligence" type="button">Refresh Intelligence</button>
+                </div>
+
+                <div class="stats-grid intelligence-stats">
+                    <div class="stat-card"><div class="stat-icon">👨‍🎓</div><div><p>Students With Gaps</p><h2 id="gapStudentsCount">0</h2></div></div>
+                    <div class="stat-card"><div class="stat-icon">🧩</div><div><p>Missing Skill Types</p><h2 id="gapSkillTypesCount">0</h2></div></div>
+                    <div class="stat-card"><div class="stat-icon">🏢</div><div><p>Companies Hiring</p><h2 id="gapCompaniesCount">0</h2></div></div>
+                    <div class="stat-card"><div class="stat-icon">🎯</div><div><p>Gap Instances</p><h2 id="gapInstancesCount">0</h2></div></div>
+                </div>
+
+                <div class="panel intelligence-filter-panel">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Student</label><select id="gapStudentFilter"><option value="all">All Students</option></select></div>
+                        <div class="form-group"><label>Skill</label><select id="gapSkillFilter"><option value="all">All Missing Skills</option></select></div>
+                        <div class="form-group"><label>Company</label><select id="gapCompanyFilter"><option value="all">All Companies</option></select></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div><h3>Students Who Need Attention</h3><p>Every row is a real skill mismatch calculated from the student's current skills and company criteria.</p></div>
+                        <span class="record-count" id="gapTableCount">0 gaps</span>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead><tr><th>Student</th><th>Branch / CGPA</th><th>Missing Skill</th><th>Required By</th><th>Role</th><th>Demand</th><th>Priority</th></tr></thead>
+                            <tbody id="skillGapIntelligenceBody"><tr><td colspan="7" class="empty-state">Loading skill intelligence...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="preparation-intelligence">
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">PLACEMENT READINESS</span>
+                        <h1>Smart Preparation</h1>
+                        <p>Track who is ready, who is falling behind, and what each student should prepare next.</p>
+                    </div>
+                    <button class="outline-button" id="refreshPreparationIntelligence" type="button">Refresh Readiness</button>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div><h3>Student Preparation Readiness</h3><p>Readiness is based on profile completeness, skill match, applications and interview progress.</p></div>
+                        <span class="record-count" id="prepTableCount">0 students</span>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead><tr><th>Student</th><th>Readiness</th><th>Target Role</th><th>Missing Skills</th><th>Main Focus & Why</th><th>Preparation Status</th></tr></thead>
+                            <tbody id="preparationIntelligenceBody"><tr><td colspan="6" class="empty-state">Loading preparation intelligence...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ================= CRITERIA ================= -->
+
+            <section class="page" id="criteria">
+
+                <div class="page-heading">
+                    <div><span class="eyebrow">JOB REQUIREMENTS</span><h1>Job Criteria</h1><p>Define company-specific eligibility requirements.</p></div>
+                    <button class="primary-button" onclick="openModal('criteriaModal')">+ Add Criteria</button>
+                </div>
+
+                <div class="criteria-grid" id="criteriaGrid"><div class="panel empty-state">Loading job criteria...</div></div>
+
+            </section>
+
+
+            <!-- ================= SETTINGS ================= -->
+
+            <section class="page" id="settings">
+
+                <div class="page-heading">
+
+                    <div>
+                        <span class="eyebrow">SYSTEM CONFIGURATION</span>
+                        <h1>Settings</h1>
+                        <p>Configure your placement portal.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="settings-panel panel">
+
+                    <div class="settings-item">
+                        <div>
+                            <h3>Placement Cell Name</h3>
+                            <p>Name displayed across the portal.</p>
+                        </div>
+
+                        <input id="settingPlacementCell" type="text" value="The 404's Placement Cell">
+                    </div>
+
+
+                    <div class="settings-item">
+                        <div>
+                            <h3>Academic Year</h3>
+                            <p>Current placement cycle.</p>
+                        </div>
+
+                        <select id="settingAcademicYear"><option>2026 - 2027</option><option>2025 - 2026</option></select>
+                    </div>
+
+
+                    <div class="settings-item">
+                        <div>
+                            <h3>Email Notifications</h3>
+                            <p>Enable placement notifications.</p>
+                        </div>
+
+                        <label class="switch">
+                            <input id="settingEmailNotifications" type="checkbox" checked>
+                            <span></span>
+                        </label>
+                    </div>
+
+
+                    <div class="settings-item">
+                        <div>
+                            <h3>Automatic Eligibility</h3>
+                            <p>Automatically calculate student eligibility.</p>
+                        </div>
+
+                        <label class="switch">
+                            <input id="settingAutomaticEligibility" type="checkbox" checked>
+                            <span></span>
+                        </label>
+                    </div>
+
+                    <div class="modal-actions"><button class="primary-button" type="button" onclick="saveSettings()">Save Settings</button></div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ================= STUDENT MODAL ================= -->
+<div class="modal" id="studentModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h2 id="studentModalTitle">Add Student</h2>
+                <p id="studentModalSubtitle">Add or correct a student placement record.</p>
+            </div>
+            <button class="modal-close" onclick="closeModal('studentModal')">×</button>
+        </div>
+
+        <form id="studentForm">
+            <input type="hidden" id="studentEditId" value="">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Student Name</label>
+                    <input id="studentName" type="text" placeholder="Ramu Kumar" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Roll Number</label>
+                    <input id="studentRollNumber" type="text" placeholder="20CSE100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email ID</label>
+                    <input id="studentEmail" type="email" placeholder="ramu@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Branch</label>
+                    <select id="studentBranch" required>
+                        <option value="">Select branch</option>
+                        <option>CSE</option>
+                        <option>ECE</option>
+                        <option>EEE</option>
+                        <option>MECH</option>
+                        <option>IT</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>CGPA</label>
+                    <input id="studentCgpa" type="number" min="0" max="10" step="0.1" placeholder="8.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Backlogs</label>
+                    <input id="studentBacklogs" type="number" min="0" step="1" value="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Skills</label>
+                    <input id="studentSkills" type="text" placeholder="Java, AWS, SQL" required>
+                </div>
+
+                <div class="form-group full-width" id="studentUpdateNoteGroup" style="display:none">
+                    <label>Placement Officer Update / Note</label>
+                    <textarea id="studentUpdateNote" rows="3" placeholder="Example: Updated eligibility, documents verified, interview instructions..."></textarea>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="outline-button" onclick="closeModal('studentModal')">Cancel</button>
+                <button type="submit" class="primary-button" id="studentSubmitButton">Add Student</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- ================= COMPANY MODAL ================= -->
+<div class="modal" id="companyModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h2>Register Company</h2>
+                <p>Add a recruitment partner to the placement network.</p>
+            </div>
+            <button class="modal-close" onclick="closeModal('companyModal')">×</button>
+        </div>
+
+        <form id="companyForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input id="companyName" type="text" placeholder="TechNova Solutions" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Industry</label>
+                    <input id="companyIndustry" type="text" placeholder="Information Technology" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Positions</label>
+                    <input id="companyPositions" type="number" min="1" step="1" placeholder="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Package (LPA)</label>
+                    <input id="companyPackage" type="number" min="0" step="0.1" placeholder="8.5" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Website URL</label>
+                    <input id="companyWebsite" type="url" placeholder="https://www.company.com" required>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="outline-button" onclick="closeModal('companyModal')">Cancel</button>
+                <button type="submit" class="primary-button">Register Company</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- ================= DRIVE MODAL ================= -->
+
+<div class="modal" id="driveModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2>Schedule Placement Drive</h2>
+                <p>Create a new company recruitment drive.</p>
+            </div>
+
+            <button class="modal-close" onclick="closeModal('driveModal')">
+                ×
+            </button>
+        </div>
+
+
+        <form id="driveForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Company Name</label>
+
+                    <select id="driveCompany" required><option value="">Select company</option></select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Job Role</label>
+
+                    <input id="driveRole" type="text" placeholder="Software Engineer" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Drive / Round Date</label>
+
+                    <input id="driveDate" type="date" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Application Deadline</label>
+                    <input id="driveApplicationDeadline" type="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Venue</label>
+
+                    <input id="driveVenue" type="text" placeholder="Main Auditorium" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Minimum CGPA</label>
+
+                    <input id="driveMinCgpa" type="number" min="0" max="10" step="0.1" placeholder="7.0" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Eligible Branches</label>
+
+                    <select id="driveBranches"><option>All Branches</option><option>CSE</option><option>ECE</option><option>EEE</option><option>MECH</option><option>IT</option><option>CSE, ECE</option><option>CSE, IT</option></select>
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="outline-button"
+                    onclick="closeModal('driveModal')"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    Schedule Drive
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= HELP MODAL ================= -->
+<div class="modal" id="helpModal">
+    <div class="modal-content help-modal-content">
+        <div class="modal-header">
+            <div><span class="eyebrow">SUPPORT CENTER</span><h2>How can we help?</h2><p>Choose the issue you need help with. Student and placement-team support is kept separate.</p></div>
+            <button class="modal-close" onclick="closeModal('helpModal')">×</button>
+        </div>
+        <div class="help-options">
+            <a class="help-option" href="mailto:placement@campushire.com?subject=CampusHire%20Support%20Request&body=Hello%20Placement%20Cell%2C%0A%0AI%20need%20help%20with%3A%20"><span class="help-option-icon">✉</span><span><strong>Placement Cell Email</strong><small>placement@campushire.com</small></span><b>↗</b></a>
+            <a class="help-option" href="tel:+919876543210"><span class="help-option-icon">☎</span><span><strong>Placement Cell Call</strong><small>+91 98765 43210</small></span><b>↗</b></a>
+            <div class="help-option help-option-static"><span class="help-option-icon">✎</span><span><strong>Profile correction</strong><small>For wrong name, roll number, email, branch, CGPA, backlogs or skills, ask the placement team to edit the student record.</small></span></div>
+            <div class="help-option help-option-static"><span class="help-option-icon">🎯</span><span><strong>Skill gap & preparation</strong><small>Use Skill Gap Intelligence to see missing concepts and Smart Preparation Planner to follow your priority roadmap.</small></span></div>
+            <div class="help-option help-option-static"><span class="help-option-icon">🔔</span><span><strong>Deadline reminders</strong><small>Applied students receive an in-portal reminder today when their application deadline or scheduled interview round is tomorrow.</small></span></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ================= APPLICATION MODAL ================= -->
+<div class="modal" id="applicationModal"><div class="modal-content"><div class="modal-header"><div><h2 id="applicationModalTitle">Add Application</h2><p id="applicationModalSubtitle">Connect a student to a placement drive.</p></div><button class="modal-close" onclick="closeModal('applicationModal')">×</button></div><form id="applicationForm"><input type="hidden" id="applicationEditId" value=""><div class="form-grid"><div class="form-group"><label>Student</label><select id="applicationStudent" required><option value="">Select student</option></select></div><div class="form-group"><label>Placement Drive</label><select id="applicationDrive" required><option value="">Select drive</option></select></div><div class="form-group"><label>Application Status</label><select id="applicationStatus"><option value="under_review">Under Review</option><option value="shortlisted">Shortlisted</option><option value="rejected">Rejected</option><option value="selected">Selected</option><option value="offer_issued">Offer Issued</option></select></div></div><div class="modal-actions"><button type="button" class="outline-button" onclick="closeModal('applicationModal')">Cancel</button><button type="submit" class="primary-button" id="applicationSubmitButton">Add Application</button></div></form></div></div>
+
+<!-- ================= INTERVIEW MODAL ================= -->
+<div class="modal" id="interviewModal"><div class="modal-content"><div class="modal-header"><div><h2>Schedule Interview</h2><p>Publish an interview slot to the student portal.</p></div><button class="modal-close" onclick="closeModal('interviewModal')">×</button></div><form id="interviewForm"><div class="form-grid"><div class="form-group"><label>Application</label><select id="interviewApplication" required><option value="">Select application</option></select></div><div class="form-group"><label>Round</label><select id="interviewRound"><option>Technical Round</option><option>HR Round</option><option>Managerial Round</option></select></div><div class="form-group"><label>Date</label><input id="interviewDate" type="date" required></div><div class="form-group"><label>Time</label><input id="interviewTime" type="time" required></div><div class="form-group"><label>Mode</label><select id="interviewMode"><option>On Campus</option><option>Online</option><option>Hybrid</option></select></div></div><div class="modal-actions"><button type="button" class="outline-button" onclick="closeModal('interviewModal')">Cancel</button><button type="submit" class="primary-button">Schedule Interview</button></div></form></div></div>
+
+<!-- ================= CRITERIA MODAL ================= -->
+<div class="modal" id="criteriaModal"><div class="modal-content"><div class="modal-header"><div><h2>Add / Update Criteria</h2><p>Define eligibility rules for a company.</p></div><button class="modal-close" onclick="closeModal('criteriaModal')">×</button></div><form id="criteriaForm"><div class="form-grid"><div class="form-group"><label>Company</label><select id="criteriaCompany" required><option value="">Select company</option></select></div><div class="form-group"><label>Job Role</label><input id="criteriaRole" type="text" placeholder="Software Engineer" required></div><div class="form-group"><label>Minimum CGPA</label><input id="criteriaMinCgpa" type="number" min="0" max="10" step="0.1" value="7.0" required></div><div class="form-group"><label>Maximum Backlogs</label><input id="criteriaMaxBacklogs" type="number" min="0" step="1" value="0" required></div><div class="form-group"><label>Eligible Branches</label><input id="criteriaBranches" type="text" value="All Branches" required></div><div class="form-group"><label>Required Skills</label><input id="criteriaSkills" type="text" placeholder="Java, SQL, DSA"></div></div><div class="modal-actions"><button type="button" class="outline-button" onclick="closeModal('criteriaModal')">Cancel</button><button type="submit" class="primary-button">Save Criteria</button></div></form></div></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

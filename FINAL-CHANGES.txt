@@ -1,0 +1,22 @@
+CampusHire Final Changes
+
+1. Applications
+- Fixed company filter so applications added by Admin/Officer appear in the table.
+- Application API now returns company_id, drive eligibility data, branch and backlog data.
+- Eligibility is calculated from the selected placement drive criteria instead of a hard-coded CGPA >= 7 rule.
+- Add/Edit/Delete/Status updates refresh the application table and dashboard statistics.
+
+2. Placement Readiness
+- Readiness is transparent and based on:
+  Profile 25 points, Skill Match 45, Progressed Applications 15, Interviews 10, Preparation 5.
+- Main Focus is the highest-demand missing skill across matching company criteria.
+- Main Focus now explains why the skill is prioritized and shows the key concepts to work on.
+- Admin changes to Job Criteria flow into the readiness calculation on refresh/open.
+
+3. Student assessment
+- Kept Mock Test as the single scored assessment module.
+- Mock Interview duplicate module removed from the student sidebar/page to avoid redundant functionality.
+- Personalized Plan now points to Mock Test for measurable improvement.
+- Need Help remains a support/information centre with placement-cell email, phone, timings and office details.
+
+4. Student modules remain separate pages and load only when clicked.
