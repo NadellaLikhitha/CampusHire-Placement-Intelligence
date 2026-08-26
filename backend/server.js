@@ -363,18 +363,6 @@ async function initializeDatabase() {
         )
     `);
 
-    const [studentCount] = await pool.query("SELECT COUNT(*) AS count FROM students");
-    if (Number(studentCount[0].count) === 0) {
-        await pool.query(`
-            INSERT INTO students (name, roll_number, email, branch, cgpa, backlogs, skills) VALUES
-            ('Arjun Kumar','20CSE001','arjun.kumar@campushire.com','CSE',9.2,0,'Java, AWS, SQL'),
-            ('Priya Sharma','20ECE014','priya.sharma@campushire.com','ECE',8.6,0,'Python, IoT'),
-            ('Rahul Kumar','20CSE032','rahul.kumar@campushire.com','CSE',7.4,1,'Java, React'),
-            ('Vamsi Krishna','20MECH022','vamsi.krishna@campushire.com','MECH',6.8,2,'AutoCAD'),
-            ('Sneha Nair','20EEE008','sneha.nair@campushire.com','EEE',8.9,0,'Java, SQL'),
-            ('Manoj B','20CSE071','manoj.b@campushire.com','CSE',6.4,3,'HTML, CSS')
-        `);
-    }
 
     const [companyCount] = await pool.query("SELECT COUNT(*) AS count FROM companies");
     if (Number(companyCount[0].count) === 0) {
